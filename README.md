@@ -5,7 +5,7 @@ Pipeline medalhão de terremotos no Databricks, configurado como **Databricks As
 ## Estrutura do repositório
 
 - `databricks.yml` — Configuração principal do bundle (`lakehouse_sismico`), variáveis (`ano`, `extrair`) e targets (`dev`, `prod`).
-- `resources/lakehouse_sismico.job.yml` — Definição do Job `lakehouse_sismico_pipeline` (computação Serverless).
+- `resources/lakehouse_sismico.job.yml` — Definição do Job `pipeline_terremotos` (computação Serverless).
 - `src/bronze_ingestao.py` — Extração das APIs FDSN (`usgs` / `emsc`) para Volumes e carga incremental via Auto Loader (`sismos.bronze.<fonte>_raw`).
 - `src/03_silver.py` — Normalização das fontes para um contrato único e `MERGE` em `sismos.silver.eventos`.
 - `src/04_gold.py` — Agregação mensal de terremotos por fonte em `sismos.gold.terremotos_por_mes`.
@@ -48,11 +48,11 @@ bronze_emsc ─▶ silver_emsc ─┘
 4. **Execute o pipeline**:
 
    ```bash
-   databricks bundle run lakehouse_sismico_pipeline
+   databricks bundle run pipeline_terremotos
    ```
 
    Para sobrescrever parâmetros em tempo de execução (ex.: ano `2024` sem chamar as APIs novamente):
 
    ```bash
-   databricks bundle run lakehouse_sismico_pipeline --params ano=2024,extrair=nao
+   databricks bundle run pipeline_terremotos --params ano=2024,extrair=nao
    ```
